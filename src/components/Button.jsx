@@ -1,5 +1,4 @@
-// A single Button component keeps styling consistent everywhere instead of
-// repeating className strings across pages.
+// A single Button component keeps styling consistent everywhere instead of repeating className strings across pages.
 export default function Button({
   children,
   variant = "primary", // "primary" | "secondary" | "danger"

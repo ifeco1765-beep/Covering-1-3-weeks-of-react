@@ -1,4 +1,4 @@
-# Marketly — Mini E-Commerce Store
+# NICE — Mini E-Commerce Store
 
 A small React storefront built for the Week 1–3 final assessment. Users can
 browse products, search and filter by category, view product details, manage

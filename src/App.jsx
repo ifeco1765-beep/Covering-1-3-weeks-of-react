@@ -5,6 +5,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
+
 export default function App() {
   return (
     <>
@@ -18,7 +19,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        Marketly · a practice store built on the DummyJSON API
+        NICE · a practice store built on the DummyJSON API
       </footer>
     </>
   );

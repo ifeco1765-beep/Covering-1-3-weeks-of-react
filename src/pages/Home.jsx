@@ -60,7 +60,7 @@ export default function Home() {
   return (
     <div className="container">
       <section className="hero">
-        <p className="hero-eyebrow">Marketly · everyday goods, curated</p>
+        <p className="hero-eyebrow">NICE · everyday goods, curated</p>
         <h1>Find what you need, straight from the shelf.</h1>
         <p>
           Browse electronics, home goods, beauty and more — search, filter, and

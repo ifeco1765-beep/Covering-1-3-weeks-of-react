@@ -58,7 +58,7 @@ export default function Checkout() {
     setSubmitError(null);
 
     try {
-      // DummyJSON's /products/add is a practice endpoint - it simulates a
+      // DummyJSON's /products/add is a practice endpoint 
       // create without persisting data
       const res = await fetch("https://dummyjson.com/products/add", {
         method: "POST",
