@@ -1,11 +1,10 @@
 import { createContext, useContext, useState, useMemo } from "react";
 
-// Cart lives here (not in a single page) because both the Navbar (badge count)
-// and the Cart/Checkout pages all need to read and update the same list.
+
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]); // [{ id, title, price, thumbnail, quantity, stock }]
+  const [items, setItems] = useState([]); 
 
   function addToCart(product, quantity = 1) {
     setItems((prev) => {

@@ -2,18 +2,19 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const { totalItems } = useCart();
   const { theme, toggleTheme } = useTheme();
+  const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") || "");
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Search always happens on the Home page, so typing anywhere and
-    // hitting enter takes you there with ?q= set.
+    
     navigate(query.trim() ? `/?q=${encodeURIComponent(query.trim())}` : "/");
   }
 
@@ -46,6 +47,22 @@ export default function Navbar() {
           >
             <span className="theme-toggle-knob">{theme === "light" ? "☀" : "☾"}</span>
           </button>
+          {isAuthenticated ? (
+            <button
+              className="btn btn-secondary"
+              onClick={() => {
+                logout();
+                navigate("/");
+              }}
+              title={`Logged in as ${user.username}`}
+            >
+              Log out
+            </button>
+          ) : (
+            <Link to="/login" className="btn btn-secondary">
+              Log in
+            </Link>
+          )}
           <Link to="/cart" className="cart-pill">
             Cart
             <span className="cart-pill-count">{totalItems}</span>

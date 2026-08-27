@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
-// Props in: a single product object. This component doesn't know where the
-// data came from (API, search results, filtered list) - it just displays it.
+
 export default function ProductCard({ product }) {
   const inStock = product.stock > 0;
 

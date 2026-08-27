@@ -1,18 +1,15 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
-// Same pattern as CartContext: one shared value (the current theme),
-// accessible from any component via useTheme(), instead of passing
-// a "theme" prop down through every page.
+
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  // Read any previously saved choice on first load, default to light.
+  
   const [theme, setTheme] = useState(
     () => localStorage.getItem("nice-theme") || "light"
   );
 
-  // Whenever theme changes: save it, and set data-theme on <html> so
-  // the CSS variables in index.css switch automatically.
+  
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("nice-theme", theme);

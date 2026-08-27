@@ -15,20 +15,20 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Categories only need to load once, so this effect has no dependencies.
+  
   useEffect(() => {
     fetch("https://dummyjson.com/products/categories")
       .then((res) => res.json())
       .then((data) => {
-        // DummyJSON returns objects like { slug, name, url }
+        
         setCategories(data.map((c) => (typeof c === "string" ? c : c.slug)));
       })
       .catch(() => {
-        /* categories are a "nice to have" filter - fail silently */
+        
       });
   }, []);
 
-  // Products re-fetch whenever the search query or category changes.
+  
   useEffect(() => {
     setLoading(true);
     setError(null);

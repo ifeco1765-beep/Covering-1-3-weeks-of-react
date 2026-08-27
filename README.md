@@ -21,11 +21,11 @@ a cart, and complete checkout with form validation and an API request.
 
 ```
 src/
-  components/   Navbar, ProductCard, CartItem, Button, Input, Loader, StateMessage
-  pages/        Home, ProductDetails, Cart, Checkout
-  context/      CartContext (shared cart state across pages)
+  components/   Navbar, ProductCard, CartItem, Button, Input, Loader, StateMessage, ProtectedRoute
+  pages/        Home, ProductDetails, Cart, Checkout, Login
+  context/      CartContext, ThemeContext, AuthContext
   App.jsx       Routes only — no page logic lives here
-  main.jsx      Entry point, wraps App in BrowserRouter + CartProvider
+  main.jsx      Entry point, wraps App in BrowserRouter + providers
 ```
 
 ## How the pieces fit together
@@ -36,6 +36,12 @@ src/
 - **ProductDetails** — fetches a single product by the `:id` route param.
 - **Cart** — reads shared state from `CartContext`; quantity +/- and remove
   update that context directly.
+- **Login** — posts credentials to DummyJSON's `/auth/login`. Use test account
+  `emilys` / `emilyspass` (more at dummyjson.com/users). On success, saves the
+  user to `AuthContext` and redirects back to wherever the user was headed.
+- **ProtectedRoute** — wraps `/checkout`. If there's no logged-in user, it
+  redirects to `/login` and remembers the original destination so Login can
+  send the user straight back after signing in.
 - **Checkout** — controlled form with validation before submit, `POST`s the
   order to DummyJSON's practice endpoint, and shows loading/success/error states.
 - **Loading / error / empty states** — every fetch-driven page shows a

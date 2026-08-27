@@ -1,5 +1,3 @@
-// Shared component for the "error" and "empty" UI states the PRD asks for.
-// One component, two looks, so Home/Cart/ProductDetails don't each invent their own.
 export default function StateMessage({ type = "empty", title, description, action }) {
   const icon = type === "error" ? "!" : "—";
   return (
